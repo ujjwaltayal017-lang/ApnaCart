@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiShoppingCart, FiLogOut } from "react-icons/fi";
 import { useContext } from "react";
 import axios from "axios";
+import { clearAuthToken } from "../utils/authToken";
 import  {authDataContext}  from "../context/AuthContext";
 import  {adminDataContext}  from "../context/AdminContext";
 
@@ -14,6 +15,7 @@ export default function Nav() {
     const handleLogout = async () => {
         try {
             await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
+            clearAuthToken();
             getAdmin(); // user ka data dobara mangwata hai
             navigate("/login");
         } catch (err) {

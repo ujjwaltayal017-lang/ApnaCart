@@ -11,19 +11,19 @@ const productSchema = new mongoose.Schema({
     },
     image2: {
         type: String,
-        required: true,
+        default: "",
     },
     image3: {
         type: String,
-        required: true,
+        default: "",
     },
     image4: {
         type: String,
-        required: true,
+        default: "",
     },
     description:{
         type: String,
-        required: true
+        default: ""
     },
     price: {
         type: Number,
@@ -43,10 +43,11 @@ const productSchema = new mongoose.Schema({
     },
     date:{
         type: Number,
-        required: true
+        default: Date.now
     },
     bestSeller: {
-        type: Boolean
+        type: Boolean,
+        default: false
     }
 },{timestamps: true})
 

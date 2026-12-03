@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/authContext.jsx";
 import axios from "axios";
+import { setAuthToken } from "../utils/authToken";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../utils/Firebase.js"
 import { UserDataContext } from "../context/UserContext.jsx";
@@ -30,7 +31,8 @@ export default function Login() {
         email,
         password
       }, { withCredentials: true });
-      getCurrentUser()
+      setAuthToken(result.data?.token);
+      await getCurrentUser()
       navigate("/")
     } catch (err) {
       console.log(err);
@@ -52,9 +54,9 @@ export default function Login() {
         { withCredentials: true }
       );
 
+      setAuthToken(result.data?.token);
       await getCurrentUser();
       navigate("/");
-      console.log(result.data);
     } catch (err) {
       if (err.code === "auth/popup-closed-by-user") {
         // User closed the popup window before finishing sign-in

@@ -1,9 +1,10 @@
 
 import jwt from "jsonwebtoken";
+import { getToken } from "./isAuth.js";
 
 const adminAuth = (req, res, next) => {
     try {
-        const token = req.cookies?.token;
+        const token = getToken(req);
 
         if (!token) {
             return res.status(401).json({

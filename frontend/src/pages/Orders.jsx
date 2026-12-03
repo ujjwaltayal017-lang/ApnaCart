@@ -1,6 +1,7 @@
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { AuthContext } from "../context/authContext";
 import {
   Search,
   Package,
@@ -17,12 +18,6 @@ import {
   ShoppingBag,
 } from "lucide-react";
 
-// Backend configuration
-const API_URL =
-  import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
-
-// IMPORTANT: Replace this with your actual backend route.
-const MY_ORDERS_ENDPOINT = `${API_URL}/api/order/userorders`;
 
 const statusStyles = {
   Pending: "bg-yellow-100 text-yellow-700",
@@ -33,6 +28,8 @@ const statusStyles = {
 };
 
 const Orders = () => {
+  const { serverUrl } = useContext(AuthContext);
+  const MY_ORDERS_ENDPOINT = `${serverUrl}/api/order/userorders`;
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

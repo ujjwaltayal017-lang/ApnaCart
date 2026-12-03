@@ -7,10 +7,20 @@ import crypto from "crypto";
 
 // console.log("KEY SECRET:", process.env.RAZORPAY_KEY_SECRET ? "Loaded" : "Missing");
 
-const razorpayInstance = new Razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET
-});
+// Created lazily so the server still boots if Razorpay keys are not set.
+let razorpayClient = null;
+const getRazorpay = () => {
+    if (!razorpayClient) {
+        if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+            throw new Error("Razorpay keys are not configured");
+        }
+        razorpayClient = new Razorpay({
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_KEY_SECRET
+        });
+    }
+    return razorpayClient;
+};
 
 
 // FOR USERS
@@ -104,7 +114,7 @@ export const placeOrder = async (req, res) => {
 //             currency: "INR",
 //             receipt: newOrder._id.toString(),
 //         };
-//         const razorpayOrder = await razorpayInstance.orders.create(options);
+//         const razorpayOrder = await getRazorpay().orders.create(options);
 //         return res.status(200).json({message: "Order placed with Razorpay", order: newOrder, razorpayOrder});
 //     }catch(err){
 //         console.log(err)
@@ -138,7 +148,7 @@ export const placeOrderWithRazorpay = async (req, res) => {
             receipt: newOrder._id.toString()
         };
 
-        const razorpayOrder = await razorpayInstance.orders.create(options);
+        const razorpayOrder = await getRazorpay().orders.create(options);
 
         // IMPORTANT: Save Razorpay Order ID in MongoDB
         newOrder.razorpayOrderId = razorpayOrder.id;

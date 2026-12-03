@@ -235,6 +235,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiSearch, FiUser, FiShoppingCart } from "react-icons/fi";
 import { useContext, useState } from "react";
 import axios from "axios";
+import { clearAuthToken } from "../utils/authToken";
 import { UserDataContext } from "../context/UserContext";
 import { AuthContext } from "../context/authContext.jsx";
 import { shopDataContext } from "../context/ShopContext";
@@ -272,6 +273,7 @@ export default function Navbar() {
       await axios.get(`${serverUrl}/api/auth/logout`, {
         withCredentials: true,
       });
+      clearAuthToken();
 
       await getCurrentUser();
 

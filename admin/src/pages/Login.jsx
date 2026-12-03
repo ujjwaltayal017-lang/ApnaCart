@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import axios from "axios";
+import { setAuthToken } from "../utils/authToken";
 import AuthContext, { authDataContext } from "../context/AuthContext";
 import { adminDataContext } from "../context/AdminContext";
 import {useNavigate} from "react-router-dom"
@@ -26,8 +27,7 @@ export default function Login() {
         email,
         password
       }, { withCredentials: true });
-      // await getAdmin()
-      // navigate("/")
+      setAuthToken(result.data?.token);
       const isAdmin = await getAdmin();
 
         if (isAdmin) {

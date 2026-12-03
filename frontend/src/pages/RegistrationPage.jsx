@@ -3,6 +3,7 @@
 import { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
+import { setAuthToken } from "../utils/authToken";
 import { signInWithPopup } from "firebase/auth";
 
 import googleIcon from "../assets/images-google-logo.png";
@@ -47,7 +48,7 @@ export default function RegistrationPage() {
         }
       );
 
-      console.log("Registration successful:", result.data);
+      setAuthToken(result.data?.token);
 
       await getCurrentUser();
       navigate("/");
@@ -86,14 +87,14 @@ export default function RegistrationPage() {
         {
           name,
           email,
-          password: user.uid,
+          idToken: await user.getIdToken(),
         },
         {
           withCredentials: true,
         }
       );
 
-      console.log("Google signup successful:", result.data);
+      setAuthToken(result.data?.token);
 
       // Update user context
       await getCurrentUser();

@@ -1,5 +1,21 @@
 import Product from "../models/product.model.js";
 import { v2 as cloudinary } from "cloudinary";
+import fs from "fs";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+const uploadFile = async (file) => {
+  try {
+    const result = await cloudinary.uploader.upload(file.path, { resource_type: "image" });
+    return result.secure_url;
+  } finally {
+    fs.unlink(file.path, () => {});
+  }
+};
 
 // Add a new product to MongoDB
 export const addProduct = async (req, res) => {
@@ -26,20 +42,16 @@ export const addProduct = async (req, res) => {
     let image4 = req.body.image4 || "";
 
     if (image1File) {
-      const upload1 = await cloudinary.uploader.upload(image1File.path, { resource_type: "image" });
-      image1 = upload1.secure_url;
+      image1 = await uploadFile(image1File);
     }
     if (image2File) {
-      const upload2 = await cloudinary.uploader.upload(image2File.path, { resource_type: "image" });
-      image2 = upload2.secure_url;
+      image2 = await uploadFile(image2File);
     }
     if (image3File) {
-      const upload3 = await cloudinary.uploader.upload(image3File.path, { resource_type: "image" });
-      image3 = upload3.secure_url;
+      image3 = await uploadFile(image3File);
     }
     if (image4File) {
-      const upload4 = await cloudinary.uploader.upload(image4File.path, { resource_type: "image" });
-      image4 = upload4.secure_url;
+      image4 = await uploadFile(image4File);
     }
 
     if (!name || !price || !category || !subCategory || !image1) {
@@ -66,6 +78,7 @@ export const addProduct = async (req, res) => {
       subCategory,
       sizes: Array.isArray(parsedSizes) ? parsedSizes : [],
       bestSeller: bestSeller === true || bestSeller === "true",
+      date: Date.now(),
       image1,
       image2: image2 || "",
       image3: image3 || "",
