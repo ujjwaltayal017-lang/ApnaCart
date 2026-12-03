@@ -1,7 +1,7 @@
 import { useState } from "react";
 import googleIcon from "../assets/images-google-logo.png"; // Google icon ka path
 import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link} from "react-router-dom";
 import { AuthContext } from "../context/authContext.jsx";
 import axios from "axios";
 import { setAuthToken } from "../utils/authToken";
