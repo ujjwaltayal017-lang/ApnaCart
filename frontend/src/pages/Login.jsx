@@ -205,10 +205,9 @@ export default function Login() {
           {/* Login link */}
           <p className="mt-6 text-center text-sm text-slate-500">
             Don't have an account?{" "}
-            {/* <a href="/register" className="font-semibold text-orange-500 hover:text-orange-600">
-              SignUp
-            </a> */}
             <Link to="/register" className="font-semibold text-orange-500 hover:text-orange-600">
+              SignUp
+            </Link>
           </p>
         </div>
 
