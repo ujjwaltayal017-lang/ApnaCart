@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { Navigate } from 'react-router-dom'
 import RegistrationPage from './pages/RegistrationPage'
 import Home from './pages/Home'
+import Home2 from './pages/Home2'
 import Login from './pages/Login'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
@@ -24,14 +25,19 @@ export default function App() {
   const hideNavbar =
     location.pathname === "/login" ||
     location.pathname === "/register";
+    
+  const guestHome = !userData && location.pathname === "/";
 
   return (
     <>
-      {!hideNavbar && <Nav />}
+      {/* {!hideNavbar && <Nav />} */}
+      {!hideNavbar && !guestHome && <Nav />}
       {/* <Nav /> */}
       <Routes>
 
-        <Route path="/" element={userData ? <Home /> : <Navigate to="/login" state={{ from: location.pathname }} />} />
+        {/* <Route path="/" element={userData ? <Home /> : <Navigate to="/login" state={{ from: location.pathname }} />} /> */}
+
+        <Route path="/" element={userData ? <Home /> : <Home2 />} />
 
         <Route path="/register" element={userData ? (<Navigate to={location.state?.from || "/"} />) : (<RegistrationPage />)} />
 
@@ -57,7 +63,8 @@ export default function App() {
 
       </Routes>
 
-      <Ai />
+      {/* <Ai /> */}
+      {!guestHome && <Ai />}
     </>
   )
 }
